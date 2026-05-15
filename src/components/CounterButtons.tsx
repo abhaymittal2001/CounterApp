@@ -1,4 +1,4 @@
-import React, {memo, useCallback, useRef} from 'react';
+import React, { memo, useCallback, useRef } from 'react';
 import {
   GestureResponderEvent,
   Pressable,
@@ -17,7 +17,12 @@ interface Props {
 // Long-press fires onAction repeatedly every LONG_PRESS_REPEAT_MS
 const LONG_PRESS_REPEAT_MS = 150;
 
-function CounterButtons({onIncrement, onDecrement, onReset, disabled}: Props) {
+function CounterButtons({
+  onIncrement,
+  onDecrement,
+  onReset,
+  disabled,
+}: Props) {
   const longPressTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const startLongPress = useCallback(
@@ -36,10 +41,9 @@ function CounterButtons({onIncrement, onDecrement, onReset, disabled}: Props) {
   }, []);
 
   const handlePress = useCallback(
-    (action: () => void) =>
-      (_e: GestureResponderEvent) => {
-        if (!disabled) action();
-      },
+    (action: () => void) => (_e: GestureResponderEvent) => {
+      if (!disabled) action();
+    },
     [disabled],
   );
 
@@ -47,34 +51,50 @@ function CounterButtons({onIncrement, onDecrement, onReset, disabled}: Props) {
     <View style={styles.row}>
       {/* Decrement — long-press supported */}
       <Pressable
-        style={({pressed}) => [styles.btn, styles.decBtn, pressed && styles.pressed, disabled && styles.disabledBtn]}
+        style={({ pressed }) => [
+          styles.btn,
+          styles.decBtn,
+          pressed && styles.pressed,
+          disabled && styles.disabledBtn,
+        ]}
         onPress={handlePress(onDecrement)}
         onLongPress={() => startLongPress(onDecrement)}
         onPressOut={stopLongPress}
         delayLongPress={300}
         accessibilityLabel="Decrement"
-        accessibilityRole="button">
+        accessibilityRole="button"
+      >
         <Text style={[styles.btnText, styles.decText]}>−</Text>
       </Pressable>
 
       {/* Reset */}
       <Pressable
-        style={({pressed}) => [styles.btn, styles.resetBtn, pressed && styles.pressed]}
+        style={({ pressed }) => [
+          styles.btn,
+          styles.resetBtn,
+          pressed && styles.pressed,
+        ]}
         onPress={handlePress(onReset)}
         accessibilityLabel="Reset"
-        accessibilityRole="button">
+        accessibilityRole="button"
+      >
         <Text style={[styles.btnText, styles.resetText]}>Reset</Text>
       </Pressable>
 
       {/* Increment — long-press supported */}
       <Pressable
-        style={({pressed}) => [styles.btn, styles.incBtn, pressed && styles.pressed]}
+        style={({ pressed }) => [
+          styles.btn,
+          styles.incBtn,
+          pressed && styles.pressed,
+        ]}
         onPress={handlePress(onIncrement)}
         onLongPress={() => startLongPress(onIncrement)}
         onPressOut={stopLongPress}
         delayLongPress={300}
         accessibilityLabel="Increment"
-        accessibilityRole="button">
+        accessibilityRole="button"
+      >
         <Text style={[styles.btnText, styles.incText]}>+</Text>
       </Pressable>
     </View>
@@ -94,7 +114,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.12,
     shadowRadius: 4,
     elevation: 3,
@@ -115,7 +135,7 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
-    transform: [{scale: 0.96}],
+    transform: [{ scale: 0.96 }],
   },
   disabledBtn: {
     opacity: 0.45,
